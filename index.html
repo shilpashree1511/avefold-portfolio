@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d18" />
+  <meta name="description" content="Portfolio of Shilpashree SR, aspiring software engineer and MCA graduate." />
+  <title>Shilpashree SR — Software Engineer Portfolio</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) { /* Use dark when storage is unavailable. */ }
+      const theme = savedTheme === 'light' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f6f7fc' : '#0b0d18');
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b0d18;
+      --surface: #111424;
+      --surface-raised: #171b2d;
+      --text: #f3f4fb;
+      --muted: #a4abc0;
+      --subtle: #747c95;
+      --line: rgba(193, 198, 227, .13);
+      --accent: #a99aff;
+      --accent-strong: #806df1;
+      --blue: #76bbff;
+      --glow: rgba(128, 109, 241, .2);
+      --header: rgba(11, 13, 24, .78);
+      --shadow: 0 26px 80px rgba(0, 0, 0, .32);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #f6f7fc;
+      --surface: #fff;
+      --surface-raised: #f0f1fa;
+      --text: #171a2b;
+      --muted: #535c73;
+      --subtle: #727b91;
+      --line: rgba(37, 43, 77, .13);
+      --accent: #6654cf;
+      --accent-strong: #5745c4;
+      --blue: #287cc6;
+      --glow: rgba(102, 84, 207, .13);
+      --header: rgba(246, 247, 252, .82);
+      --shadow: 0 24px 70px rgba(41, 46, 82, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; min-width: 320px; color: var(--text); background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
+      background: var(--header); backdrop-filter: blur(18px);
+    }
+    .nav-wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: .91rem; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(169,154,255,.36); border-radius: 11px; color: var(--accent); background: var(--glow); font-size: .78rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 30px); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .83rem; font-weight: 600; transition: color .18s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: var(--surface); cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .theme-toggle:hover { transform: rotate(10deg); border-color: var(--accent); }
+    .theme-toggle:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .hero { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 60px; min-height: 650px; padding-block: 90px 105px; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: 48%; top: 2%; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 68%); pointer-events: none; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 22px; color: var(--muted); font-size: .78rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ed8a7; box-shadow: 0 0 12px rgba(126,216,167,.55); }
+    .hero h1 { max-width: 720px; margin: 0; font-size: clamp(3rem, 7.4vw, 5.85rem); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-role { margin: 24px 0 0; color: var(--text); font-size: clamp(1.08rem, 2vw, 1.32rem); font-weight: 570; }
+    .hero-copy { max-width: 580px; margin: 12px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 12px; font-size: .88rem; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: linear-gradient(110deg, #7765e6, #577fde); box-shadow: 0 10px 28px rgba(101, 90, 222, .24); }
+    .button-primary:hover { box-shadow: 0 14px 32px rgba(101, 90, 222, .35); }
+    .button-secondary { border-color: var(--line); color: var(--text); background: var(--surface); }
+    .button-secondary:hover { border-color: rgba(169,154,255,.5); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 30px; color: var(--subtle); font-size: .79rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+    .hero-art { min-height: 380px; display: grid; place-items: center; position: relative; }
+    .orbit { position: absolute; width: min(100%, 365px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; transform: rotate(-22deg) scaleY(.62); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 20px var(--blue); }
+    .orbit::before { left: 14%; top: 18%; }.orbit::after { right: 13%; bottom: 19%; width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    .monogram-card { width: min(280px, 76vw); aspect-ratio: .92; position: relative; display: grid; place-items: center; border: 1px solid rgba(169,154,255,.26); border-radius: 32px; background: linear-gradient(145deg, rgba(29,32,55,.94), rgba(17,20,36,.88)); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.09); transform: rotate(3deg); }
+    :root[data-theme="light"] .monogram-card { background: linear-gradient(145deg, #fff, #eeeffb); }
+    .monogram-card::before { content: ""; position: absolute; inset: 13px; border: 1px solid var(--line); border-radius: 23px; }
+    .monogram { position: relative; color: transparent; background: linear-gradient(140deg, #e5e0ff 5%, #a797ff 48%, #77b8ff 100%); background-clip: text; -webkit-background-clip: text; font-size: clamp(6rem, 14vw, 9.5rem); font-weight: 800; letter-spacing: -.13em; line-height: 1; padding-right: .13em; }
+    .monogram-caption { position: absolute; left: 27px; bottom: 24px; color: var(--muted); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; }
+    .art-chip { position: absolute; z-index: 2; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--muted); background: var(--surface); box-shadow: 0 10px 24px rgba(0,0,0,.14); font-size: .72rem; font-weight: 650; }
+    .art-chip.one { top: 14%; right: 0; }.art-chip.two { bottom: 12%; left: 1%; }
+
+    .section { padding-block: 92px; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }
+    .section-kicker { margin: 0 0 9px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    .section h2 { margin: 0; font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; }
+    .section-intro { max-width: 660px; margin: 14px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.8; }
+
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: start; }
+    .about-copy { color: var(--muted); font-size: 1rem; line-height: 1.9; }
+    .about-copy p { margin: 0 0 15px; }
+    .about-copy strong { color: var(--text); font-weight: 650; }
+    .about-aside { display: grid; gap: 12px; }
+    .about-item { padding: 18px 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .about-item span { display: block; color: var(--subtle); font-size: .69rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .about-item strong { display: block; margin-top: 4px; font-size: .96rem; font-weight: 650; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .project-card { position: relative; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(169,154,255,.42); box-shadow: 0 24px 60px var(--glow); }
+    .project-card.featured { grid-column: 1 / -1; }
+    .project-card:not(.featured) { min-height: 410px; }
+    .project-visual { min-height: 220px; position: relative; overflow: hidden; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 50% 46%, rgba(78,102,193,.3), transparent 46%), linear-gradient(130deg, #111528, #15172c 52%, #101d2b); }
+    .featured .project-visual { min-height: 300px; }
+    :root[data-theme="light"] .project-visual { background: radial-gradient(ellipse at 50% 46%, rgba(100,119,213,.24), transparent 46%), linear-gradient(130deg, #e6e9fa, #e8e7f8 52%, #e3eff8); }
+    .starfield { position: absolute; inset: 0; opacity: .6; background-image: radial-gradient(1px 1px at 10% 24%, white 95%, transparent), radial-gradient(1px 1px at 22% 70%, #9fbaff 95%, transparent), radial-gradient(1.5px 1.5px at 80% 18%, white 95%, transparent), radial-gradient(1px 1px at 88% 78%, #a99aff 95%, transparent), radial-gradient(1px 1px at 62% 84%, white 95%, transparent), radial-gradient(1px 1px at 38% 13%, #9fbaff 95%, transparent); }
+    .trajectory { position: absolute; width: min(75%, 580px); height: 180px; border: 1px solid rgba(124,160,255,.46); border-radius: 50%; transform: rotate(-17deg); }
+    .trajectory::before { content: ""; position: absolute; inset: 20px 42px; border: 1px dashed rgba(169,154,255,.55); border-radius: 50%; }
+    .earth { position: relative; width: 142px; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(153,197,255,.65); background: radial-gradient(circle at 34% 30%, #91caff, #3c5baa 38%, #182643 72%); box-shadow: 0 0 32px rgba(97,153,255,.45), inset -18px -13px 24px rgba(3,9,22,.5); }
+    .earth::after { content: ""; position: absolute; inset: 27% -8%; border-top: 3px solid rgba(139,210,255,.75); border-radius: 50%; transform: rotate(-18deg); filter: drop-shadow(0 0 7px rgba(139,210,255,.8)); }
+    .satellite { position: absolute; top: 21%; right: 21%; z-index: 2; width: 20px; height: 20px; border: 2px solid #e9deff; border-radius: 5px; background: #a99aff; box-shadow: 0 0 18px rgba(169,154,255,.85); transform: rotate(24deg); }
+    .satellite::before, .satellite::after { content: ""; position: absolute; top: 4px; width: 15px; height: 10px; border: 1px solid #8eb9ff; background: rgba(70,126,209,.62); }
+    .satellite::before { right: 18px; }.satellite::after { left: 18px; }
+    .visual-label { position: absolute; z-index: 2; padding: 7px 10px; border: 1px solid rgba(153,174,245,.25); border-radius: 9px; color: var(--text); background: rgba(12,16,31,.78); font-size: .65rem; letter-spacing: .05em; }
+    :root[data-theme="light"] .visual-label { color: #20263a; background: rgba(255,255,255,.78); }
+    .visual-label.label-a { left: 9%; top: 25%; }.visual-label.label-b { right: 8%; bottom: 20%; }
+    .project-content { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 30px 34px 32px; }
+    .project-type { margin: 0 0 8px; color: var(--accent); font-size: .71rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .project-content h3 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .project-content p { max-width: 740px; margin: 11px 0 0; color: var(--muted); font-size: .93rem; line-height: 1.8; }
+    .project-features { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .feature { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .72rem; font-weight: 600; }
+    .project-mark { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 15px; color: var(--accent); background: var(--surface-raised); font-size: 1.25rem; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 21px 0 0; padding: 0; list-style: none; }
+    .tech-list li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface-raised); font-size: .73rem; font-weight: 600; }
+    .project-content { flex: 1; }
+    .project-card:not(.featured) .project-content { grid-template-columns: 1fr auto; gap: 14px; padding: 23px 24px 25px; }
+    .project-card:not(.featured) .project-content h3 { font-size: 1.38rem; }
+    .project-card:not(.featured) .project-content p { font-size: .93rem; line-height: 1.75; }
+    .project-card:not(.featured) .project-mark { width: 40px; height: 40px; border-radius: 13px; }
+    .project-art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+    .project-art::before, .project-art::after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(169,154,255,.27); border-radius: 50%; }
+    .project-art::after { width: 130px; height: 130px; border-color: rgba(118,187,255,.28); }
+    .project-art span { position: relative; z-index: 1; color: transparent; background: linear-gradient(135deg, #d9d0ff, #8c7cf5 55%, #76bbff); background-clip: text; -webkit-background-clip: text; font-size: clamp(3.3rem, 8vw, 5.7rem); font-weight: 800; letter-spacing: -.1em; line-height: 1; }
+    .project-art .art-orbit { position: absolute; width: 250px; height: 100px; border: 1px solid rgba(118,187,255,.45); border-radius: 50%; transform: rotate(-25deg); }
+    .project-art.engine { background: radial-gradient(ellipse at 50% 48%, rgba(59,130,246,.24), transparent 44%), linear-gradient(130deg, #111528, #142035); }
+    .project-art.data { background: radial-gradient(ellipse at 50% 48%, rgba(128,109,241,.28), transparent 44%), linear-gradient(130deg, #17152c, #111528); }
+    .project-art.code { background: radial-gradient(ellipse at 50% 48%, rgba(89,161,190,.22), transparent 44%), linear-gradient(130deg, #111a25, #15172c); }
+    .project-art.finance { background: radial-gradient(ellipse at 50% 48%, rgba(60,190,160,.2), transparent 44%), linear-gradient(130deg, #101d25, #15172c); }
+    :root[data-theme="light"] .project-art.engine { background: radial-gradient(ellipse at 50% 48%, rgba(59,130,246,.19), transparent 44%), linear-gradient(130deg, #e8effa, #e5eaf6); }
+    :root[data-theme="light"] .project-art.data { background: radial-gradient(ellipse at 50% 48%, rgba(128,109,241,.18), transparent 44%), linear-gradient(130deg, #eeebfb, #e9ecf8); }
+    :root[data-theme="light"] .project-art.code { background: radial-gradient(ellipse at 50% 48%, rgba(89,161,190,.18), transparent 44%), linear-gradient(130deg, #e7f0f3, #e9ebf7); }
+    :root[data-theme="light"] .project-art.finance { background: radial-gradient(ellipse at 50% 48%, rgba(60,190,160,.16), transparent 44%), linear-gradient(130deg, #e7f4f0, #e9ebf7); }
+    .project-status { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 5px 9px; border: 1px solid rgba(169,154,255,.3); border-radius: 999px; color: var(--accent); background: var(--glow); font-size: .69rem; font-weight: 700; }
+    .project-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .project-models { margin-top: 15px; color: var(--muted); font-size: .82rem; }
+    .project-models strong { color: var(--text); }
+    .project-art .art-node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 18px var(--blue); }
+    .project-art .art-node.n1 { top: 24%; left: 26%; }.project-art .art-node.n2 { right: 24%; bottom: 22%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+    .project-art .art-bars { position: absolute; bottom: 18%; display: flex; align-items: end; gap: 8px; height: 62px; opacity: .55; }
+    .project-art .art-bars i { display: block; width: 12px; height: 45%; border: 1px solid rgba(118,187,255,.65); border-radius: 4px 4px 0 0; background: rgba(118,187,255,.15); }
+    .project-art .art-bars i:nth-child(2) { height: 78%; }.project-art .art-bars i:nth-child(3) { height: 57%; }.project-art .art-bars i:nth-child(4) { height: 100%; }
+    .project-art .art-code { position: absolute; right: 16%; color: rgba(169,154,255,.55); font: 600 1.25rem/1.8 ui-monospace, monospace; letter-spacing: .08em; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .skill-group { grid-column: span 3; min-height: 202px; position: relative; overflow: hidden; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: radial-gradient(ellipse at 95% 0%, var(--glow), transparent 43%), linear-gradient(145deg, var(--surface-raised), var(--surface) 58%); box-shadow: 0 12px 34px rgba(0,0,0,.1), inset 0 1px 0 rgba(255,255,255,.035); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+    .skill-group:nth-child(n+5) { grid-column: span 4; }
+    .skill-group:hover { transform: translateY(-4px); border-color: rgba(169,154,255,.42); box-shadow: 0 18px 38px var(--glow), inset 0 1px 0 rgba(255,255,255,.06); }
+    .skill-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .skill-card-mark { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(169,154,255,.28); border-radius: 13px; color: var(--accent); background: var(--glow); font: 700 .8rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.06em; }
+    .skill-group h3 { margin: 0; color: var(--text); font-size: .92rem; font-weight: 720; letter-spacing: -.015em; }
+    .skill-card-count { margin-left: auto; color: var(--subtle); font-size: .68rem; font-weight: 650; letter-spacing: .08em; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-tag { min-height: 40px; display: inline-flex; align-items: center; gap: 9px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: color-mix(in srgb, var(--surface) 78%, transparent); font-size: .79rem; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.05); transition: color .2s ease, border-color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .skill-icon { width: 27px; height: 27px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; color: var(--accent); background: var(--glow); font: 750 .68rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.07em; }
+    .skill-tag:hover { transform: translateY(-2px); color: var(--accent); border-color: rgba(169,154,255,.5); background: var(--surface); box-shadow: 0 7px 16px var(--glow); }
+
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: clamp(25px, 5vw, 44px); border: 1px solid rgba(169,154,255,.22); border-radius: 22px; background: radial-gradient(ellipse at 95% 10%, var(--glow), transparent 42%), var(--surface); }
+    .contact-panel h2 { max-width: 560px; }
+    .contact-subtitle { margin: 10px 0 0; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.3; letter-spacing: -.035em; }
+    .contact-panel p { max-width: 560px; margin: 13px 0 0; color: var(--muted); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+    .email-card { width: fit-content; max-width: 100%; display: grid; gap: 4px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-raised); }
+    .email-label { color: var(--subtle); font-size: .65rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .email-address { color: var(--text); font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+    .copy-email { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface-raised); font-size: .78rem; font-weight: 700; cursor: pointer; transition: transform .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+    .copy-email:hover:not(:disabled) { transform: translateY(-2px); color: var(--accent); border-color: var(--accent); box-shadow: 0 7px 18px var(--glow); }
+    .copy-email:active:not(:disabled) { transform: translateY(0); }
+    .copy-email:disabled { cursor: wait; opacity: .7; }
+    .copy-status { min-height: 1.4em; margin: 8px 0 0; color: var(--accent); font-size: .8rem; }
+    .social-links { margin-top: 12px; }
+    footer { padding-block: 24px 36px; color: var(--subtle); font-size: .76rem; text-align: center; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr .72fr; gap: 22px; min-height: 590px; }
+      .hero-art { min-height: 310px; }.orbit { width: 290px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .skill-group, .skill-group:nth-child(n+5) { grid-column: span 1; }
+      .skill-group { padding: 18px; }
+      .about-grid { gap: 30px; }
+      .contact-panel { grid-template-columns: 1fr; }.contact-actions { grid-row: 2; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card.featured { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 36px, 520px); }
+      .nav-wrap { min-height: 64px; gap: 12px; flex-wrap: wrap; padding-block: 10px; }
+      .brand { margin-right: auto; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto; padding: 5px 0 2px; }
+      .nav-links a { font-size: .72rem; white-space: nowrap; }
+      .theme-toggle { width: 36px; height: 36px; }
+      html { scroll-padding-top: 112px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-block: 70px 65px; }
+      .hero h1 { font-size: clamp(3.25rem, 15vw, 5rem); }
+      .hero-art { min-height: 300px; margin-top: 5px; }
+      .monogram-card { width: min(235px, 67vw); }
+      .orbit { width: min(85vw, 300px); }
+      .art-chip.one { right: 5%; }.art-chip.two { left: 4%; }
+      .section { padding-block: 68px; }
+      .section-heading { margin-bottom: 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .project-visual, .featured .project-visual { min-height: 235px; padding: 22px; }
+      .earth { width: 112px; }
+      .project-content, .project-card:not(.featured) .project-content { grid-template-columns: 1fr; gap: 16px; padding: 24px 22px 26px; }
+      .project-mark { grid-row: 1; width: 42px; height: 42px; }
+      .project-content > div:first-child { grid-row: 2; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; gap: 12px; }
+      .skill-group, .skill-group:nth-child(n+5) { grid-column: 1; min-height: 0; padding: 19px; }
+      .contact-panel { padding: 24px 20px; }
+    }
+    @media (max-width: 380px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { font-size: .82rem; }
+      .nav-links a { font-size: .68rem; }
+      .hero-actions .button { flex: 1 1 auto; padding-inline: 13px; }
+      .hero-meta { gap: 9px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-wrap shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Shilpashree SR home"><span class="brand-mark" aria-hidden="true">SR</span><span>Shilpashree SR</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="true" title="Switch theme"><span id="themeIcon" aria-hidden="true">☀</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy-block reveal">
+        <p class="availability">MCA Graduate <span aria-hidden="true">·</span> 2026</p>
+        <h1 id="hero-title">Hello, I’m <span>Shilpashree SR</span></h1>
+        <p class="hero-role">Aspiring Software Engineer</p>
+        <p class="hero-copy">I’m passionate about software engineering, building practical web applications, solving technical problems and exploring innovative technologies.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta"><span><i class="meta-dot" aria-hidden="true"></i> Python · React.js · MongoDB</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Decorative SR monogram artwork">
+        <div class="orbit" aria-hidden="true"></div>
+        <span class="art-chip one">Building for the web</span>
+        <div class="monogram-card" aria-hidden="true"><span class="monogram">SR</span><span class="monogram-caption">Software · Ideas · Impact</span></div>
+        <span class="art-chip two">Curious by design</span>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="shell reveal">
+        <div class="section-heading"><p class="section-kicker">A little about me</p><h2 id="about-title">Curious about what<br />technology can make possible.</h2></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I’m <strong>Shilpashree SR</strong>, an aspiring software engineer and MCA graduate. I enjoy turning ideas into practical applications and learning how thoughtful software can solve everyday problems.</p>
+            <p>My interests span <strong>software development, AI/ML</strong> and building useful, approachable applications. I like exploring new technologies, working through technical challenges and growing through hands-on projects.</p>
+          </div>
+          <div class="about-aside">
+            <div class="about-item"><span>Education</span><strong>MCA Graduate | 2026</strong></div>
+            <div class="about-item"><span>What I enjoy</span><strong>Practical software &amp; thoughtful problem solving</strong></div>
+            <div class="about-item"><span>Currently exploring</span><strong>AI/ML and modern web applications</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell reveal">
+        <div class="section-heading"><p class="section-kicker">Selected work</p><h2 id="projects-title">Projects</h2><p class="section-intro">A selection of projects exploring software, AI and practical problem solving.</p></div>
+        <div class="projects-grid">
+        <article class="project-card featured">
+          <div class="project-visual" role="img" aria-label="Illustration of Earth, satellites and orbital paths">
+            <div class="starfield" aria-hidden="true"></div><div class="trajectory" aria-hidden="true"></div><div class="earth" aria-hidden="true"></div><div class="satellite" aria-hidden="true"></div>
+            <span class="visual-label label-a">ORBITAL TRACKING</span><span class="visual-label label-b">COLLISION AVOIDANCE</span>
+          </div>
+          <div class="project-content">
+            <div>
+              <p class="project-type">AI · Space traffic management</p>
+              <h3>AstroShield</h3>
+              <span class="project-status">Featured Project</span>
+              <p>An AI-based satellite collision avoidance and space traffic management system designed to monitor orbital activity, simulate satellite movements and identify potential collision risks.</p>
+              <div class="project-features"><span class="feature">3D Earth and satellite orbit visualization</span><span class="feature">Space debris monitoring</span><span class="feature">Virtual orbit simulation</span><span class="feature">AI-based collision risk prediction</span><span class="feature">Risk classification and alerts</span></div>
+              <ul class="tech-list" aria-label="Technologies used"><li>React</li><li>Tailwind CSS</li><li>Flask</li><li>Python</li><li>MongoDB</li><li>CesiumJS</li><li>Plotly</li><li>Scikit-learn</li></ul>
+              <p class="project-models"><strong>ML models:</strong> Random Forest and Logistic Regression ensemble</p>
+            </div>
+            <div class="project-mark" aria-hidden="true">✦</div>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-visual" role="img" aria-label="Abstract aircraft engine health monitoring illustration"><div class="project-art engine" aria-hidden="true"><i class="art-orbit"></i><i class="art-node n1"></i><i class="art-node n2"></i><span>AG</span></div></div>
+          <div class="project-content"><div><p class="project-type">AI · Predictive Maintenance</p><h3>AeroGuard AI</h3><p>An AI-based aircraft engine health monitoring project that explores predictive maintenance using Python and machine learning approaches. It focuses on analysing engine condition and identifying potential maintenance concerns without requiring physical hardware.</p><div class="project-features"><span class="feature">Engine health assessment</span><span class="feature">Predictive maintenance analysis</span><span class="feature">AI/ML condition monitoring</span><span class="feature">Engine health insights</span></div><ul class="tech-list" aria-label="Technologies used"><li>Python</li><li>AI/ML</li></ul></div><div class="project-mark" aria-hidden="true">◈</div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-visual" role="img" aria-label="Abstract business intelligence and data analysis illustration"><div class="project-art data" aria-hidden="true"><div class="art-bars"><i></i><i></i><i></i><i></i></div><i class="art-node n1"></i><i class="art-node n2"></i><span>BI</span></div></div>
+          <div class="project-content"><div><p class="project-type">Generative AI · Business Intelligence</p><h3>GenAI BI Analyst</h3><p>A Python-based generative AI project focused on making business data analysis more accessible through AI-assisted data exploration and business insight generation.</p><div class="project-features"><span class="feature">AI-assisted data analysis</span><span class="feature">Business insight generation</span><span class="feature">Data interpretation</span><span class="feature">Analytical assistance</span></div><ul class="tech-list" aria-label="Technologies used"><li>Python</li><li>Generative AI</li></ul></div><div class="project-mark" aria-hidden="true">⌁</div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-visual" role="img" aria-label="Abstract personal finance and transaction tracking illustration"><div class="project-art finance" aria-hidden="true"><div class="art-bars"><i></i><i></i><i></i><i></i></div><i class="art-node n1"></i><i class="art-node n2"></i><span>₹</span></div></div>
+          <div class="project-content"><div><p class="project-type">Full-Stack Development · Finance</p><h3>Expense Tracker</h3><p>A full-stack MERN application designed to help users manage personal finances, record transactions and organise income and expenses.</p><div class="project-features"><span class="feature">Expense tracking and management</span><span class="feature">Transaction categorisation</span><span class="feature">Income and expense organisation</span><span class="feature">Persistent data storage using MongoDB</span></div><ul class="tech-list" aria-label="Technologies used"><li>MongoDB</li><li>Express.js</li><li>React.js</li><li>Node.js</li></ul></div><div class="project-mark" aria-hidden="true">↗</div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-visual" role="img" aria-label="Abstract software development and code illustration"><div class="project-art code" aria-hidden="true"><span class="art-code">&lt;/&gt;</span><i class="art-node n1"></i><i class="art-node n2"></i><span>CS</span></div></div>
+          <div class="project-content"><div><p class="project-type">Software Development</p><h3>CodeSentinel</h3><span class="project-status">In Progress</span><p>An ongoing software development project focused on creating a practical solution for code-related analysis and developer workflows.</p></div><div class="project-mark" aria-hidden="true">⌘</div></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="shell reveal">
+        <div class="section-heading"><p class="section-kicker">Technical toolkit</p><h2 id="skills-title">Skills I work with</h2><p class="section-intro">A growing toolkit across programming, web development, data and collaboration.</p></div>
+        <div class="skills-grid">
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">&lt;/&gt;</span><h3>Programming</h3><span class="skill-card-count">04 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">Py</span>Python</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">JS</span>JavaScript</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">C</span>C</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">C++</span>C++</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">◫</span><h3>Frontend</h3><span class="skill-card-count">04 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">⚛</span>React.js</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">5</span>HTML5</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">3</span>CSS3</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">≋</span>Tailwind CSS</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">{ }</span><h3>Backend</h3><span class="skill-card-count">04 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">Fl</span>Flask</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">N</span>Node.js</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">Ex</span>Express.js</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">API</span>REST APIs</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">▤</span><h3>Database</h3><span class="skill-card-count">03 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">M</span>MongoDB</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">SQL</span>MySQL</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">PG</span>PostgreSQL</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">⌘</span><h3>AI &amp; Machine Learning</h3><span class="skill-card-count">04 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">ML</span>Machine Learning</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">Sk</span>Scikit-learn</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">✳</span>Generative AI</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">∑</span>Data Analysis</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">◒</span><h3>Data Visualization</h3><span class="skill-card-count">02 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">▥</span>Plotly</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">◎</span>CesiumJS</span></div>
+          </article>
+          <article class="skill-group">
+            <div class="skill-card-head"><span class="skill-card-mark" aria-hidden="true">⌘</span><h3>Tools &amp; Platforms</h3><span class="skill-card-count">03 SKILLS</span></div>
+            <div class="skill-tags"><span class="skill-tag"><span class="skill-icon" aria-hidden="true">⎇</span>Git</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">GH</span>GitHub</span><span class="skill-tag"><span class="skill-icon" aria-hidden="true">&gt;_</span>VS Code</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="shell reveal">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Let’s Connect</h2>
+            <h3 class="contact-subtitle">Let’s build something meaningful together.</h3>
+            <p>I’m always open to connecting with developers, exploring new technologies and discussing opportunities to create impactful software solutions.</p>
+            <div class="email-row">
+              <div class="email-card"><span class="email-label">Email address</span><a class="email-address" href="mailto:shilpashree1599@gmail.com">shilpashree1599@gmail.com</a></div>
+              <button class="copy-email" id="copyEmail" type="button">Copy Email</button>
+            </div>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div class="contact-actions"><a class="button button-primary" href="mailto:shilpashree1599@gmail.com">Email me <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">Designed and built with curiosity · Shilpashree SR</footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const copyButton = document.getElementById('copyEmail');
+      const copyStatus = document.getElementById('copyStatus');
+      const emailAddress = 'shilpashree1599@gmail.com';
+
+      function setTheme(theme) {
+        const isLight = theme === 'light';
+        root.dataset.theme = isLight ? 'light' : 'dark';
+        themeToggle.setAttribute('aria-pressed', String(!isLight));
+        themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+        themeIcon.textContent = isLight ? '☾' : '☀';
+        themeColor.setAttribute('content', isLight ? '#f6f7fc' : '#0b0d18');
+        try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) { /* Local file storage may be unavailable. */ }
+      }
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) { /* Keep the dark-first default. */ }
+      setTheme(savedTheme === 'light' ? 'light' : 'dark');
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      async function copyEmail() {
+        copyButton.disabled = true;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(emailAddress);
+          } else {
+            const input = document.createElement('textarea');
+            input.value = emailAddress;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            const copied = document.execCommand('copy');
+            input.remove();
+            if (!copied) throw new Error('Clipboard access is unavailable');
+          }
+          copyStatus.textContent = 'Email copied successfully!';
+        } catch (_) {
+          copyStatus.textContent = 'Could not copy automatically. Please copy the email address above.';
+        } finally {
+          copyButton.disabled = false;
+          window.setTimeout(() => { copyStatus.textContent = ''; }, 3500);
+        }
+      }
+      copyButton.addEventListener('click', copyEmail);
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
